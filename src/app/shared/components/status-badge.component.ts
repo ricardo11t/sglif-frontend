@@ -70,6 +70,14 @@ const BADGE_MAP: Record<string, BadgeStyle> = {
     label: 'Operacional',
     classes: 'bg-emerald-50 text-emerald-800 ring-emerald-600/20',
   },
+  MANUTENCAO_PARCIAL: {
+    label: 'Manutenção Parcial',
+    classes: 'bg-amber-50 text-amber-800 ring-amber-600/20',
+  },
+  INTERDITADO: {
+    label: 'Interditado',
+    classes: 'bg-rose-50 text-rose-800 ring-rose-600/20',
+  },
   COM_DEFEITO: {
     label: 'Com Defeito',
     classes: 'bg-rose-50 text-rose-800 ring-rose-600/20',
@@ -104,6 +112,22 @@ const BADGE_MAP: Record<string, BadgeStyle> = {
   },
   CANCELADO: {
     label: 'Cancelado',
+    classes: 'bg-slate-100 text-slate-700 ring-slate-500/20',
+  },
+  PENDENTE: {
+    label: 'Pendente',
+    classes: 'bg-sky-50 text-sky-800 ring-sky-600/20',
+  },
+  APROVADA: {
+    label: 'Aprovada',
+    classes: 'bg-emerald-50 text-emerald-800 ring-emerald-600/20',
+  },
+  INDEFERIDA: {
+    label: 'Indeferida',
+    classes: 'bg-rose-50 text-rose-800 ring-rose-600/20',
+  },
+  CANCELADA: {
+    label: 'Cancelada',
     classes: 'bg-slate-100 text-slate-700 ring-slate-500/20',
   },
   MOVIMENTACAO: {

@@ -122,4 +122,45 @@ describe('authInterceptor', () => {
     expect(authService.isAuthenticated()).toBe(false);
     expect(navigateSpy).toHaveBeenCalledWith(['/login']);
   });
+
+  it('não deve anexar Authorization Bearer em /api/v1/public/laboratorios mesmo com usuário autenticado', async () => {
+    const loginPromise = firstValueFrom(
+      authService.login({ login: 'admin@ifce.edu.br', senha: '123' }),
+    );
+    httpMock.expectOne('/api/v1/auth/login').flush(INITIAL_AUTH);
+    await loginPromise;
+
+    expect(authService.isAuthenticated()).toBe(true);
+
+    const publicPromise = firstValueFrom(http.get('/api/v1/public/laboratorios'));
+    const publicReq = httpMock.expectOne('/api/v1/public/laboratorios');
+    expect(publicReq.request.headers.has('Authorization')).toBe(false);
+    publicReq.flush({ content: [] });
+
+    await publicPromise;
+  });
+
+  it('não deve acionar refresh nem redirecionar para /login quando /api/v1/public/laboratorios retornar 401', async () => {
+    const navigateSpy = vi.spyOn(router, 'navigate').mockResolvedValue(true);
+    const refreshSpy = vi.spyOn(authService, 'refresh');
+
+    const loginPromise = firstValueFrom(
+      authService.login({ login: 'admin@ifce.edu.br', senha: '123' }),
+    );
+    httpMock.expectOne('/api/v1/auth/login').flush(INITIAL_AUTH);
+    await loginPromise;
+
+    const reqPromise = firstValueFrom(http.get('/api/v1/public/laboratorios')).catch((e) => e);
+    const publicReq = httpMock.expectOne('/api/v1/public/laboratorios');
+    expect(publicReq.request.headers.has('Authorization')).toBe(false);
+    publicReq.flush({ detail: 'Não autorizado' }, { status: 401, statusText: 'Unauthorized' });
+
+    httpMock.expectNone('/api/v1/auth/refresh');
+
+    const result = await reqPromise;
+    expect(result.status).toBe(401);
+    expect(refreshSpy).not.toHaveBeenCalled();
+    expect(navigateSpy).not.toHaveBeenCalled();
+    expect(authService.isAuthenticated()).toBe(true);
+  });
 });

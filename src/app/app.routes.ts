@@ -6,6 +6,13 @@ import { AUTH_PRIVATE_ROUTES, AUTH_PUBLIC_ROUTES } from './features/auth/auth.ro
 export const routes: Routes = [
   ...AUTH_PUBLIC_ROUTES,
   {
+    path: 'portal-publico',
+    loadChildren: () =>
+      import('./features/portal-publico/portal-publico.routes').then(
+        (m) => m.PORTAL_PUBLICO_ROUTES,
+      ),
+  },
+  {
     path: '',
     loadComponent: () =>
       import('./core/layout/app-shell.component').then((m) => m.AppShellComponent),
@@ -22,6 +29,13 @@ export const routes: Routes = [
       },
       ...AUTH_PRIVATE_ROUTES,
       {
+        path: 'dashboard',
+        canActivate: [roleGuard],
+        data: { roles: ['ADMINISTRADOR'] },
+        loadChildren: () =>
+          import('./features/dashboard/dashboard.routes').then((m) => m.DASHBOARD_ROUTES),
+      },
+      {
         path: 'usuarios',
         canActivate: [roleGuard],
         data: { roles: ['ADMINISTRADOR'] },
@@ -33,8 +47,15 @@ export const routes: Routes = [
         canActivate: [roleGuard],
         data: { roles: ['ADMINISTRADOR', 'DOCENTE', 'TECNICO', 'ALUNO'] },
         loadChildren: () =>
-          import('./features/laboratorios/laboratorios.routes').then(
-            (m) => m.LABORATORIOS_ROUTES,
+          import('./features/laboratorios/laboratorios.routes').then((m) => m.LABORATORIOS_ROUTES),
+      },
+      {
+        path: 'solicitacoes-acesso',
+        canActivate: [roleGuard],
+        data: { roles: ['ADMINISTRADOR', 'DOCENTE'] },
+        loadChildren: () =>
+          import('./features/solicitacoes-acesso/solicitacoes-acesso.routes').then(
+            (m) => m.SOLICITACOES_ACESSO_ROUTES,
           ),
       },
       {

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormField, form, required, submit } from '@angular/forms/signals';
 import { AuthService } from '../../../core/auth/auth.service';
 import { extractProblemDetail } from '../../../shared/models/api.models';
@@ -7,7 +7,7 @@ import { extractProblemDetail } from '../../../shared/models/api.models';
 @Component({
   selector: 'app-login-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormField],
+  imports: [FormField, RouterLink],
   template: `
     <div
       class="flex min-h-screen items-center justify-center bg-gradient-to-br from-ifce-950 via-ifce-800 to-slate-900 px-4 py-10"
@@ -105,6 +105,15 @@ import { extractProblemDetail } from '../../../shared/models/api.models';
             }
           </button>
         </form>
+
+        <div class="border-t border-slate-200 bg-slate-50 px-6 py-4 text-center sm:px-8">
+          <a
+            routerLink="/portal-publico"
+            class="text-sm font-medium text-ifce-700 transition hover:text-ifce-800 hover:underline"
+          >
+            Consultar Disponibilidade dos Laboratórios (Portal Público)
+          </a>
+        </div>
       </div>
     </div>
   `,

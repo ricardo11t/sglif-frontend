@@ -21,6 +21,12 @@ const NAV_ITEMS: readonly NavItem[] = [
     exact: true,
   },
   {
+    label: 'Dashboard',
+    route: '/dashboard',
+    roles: ['ADMINISTRADOR'],
+    exact: true,
+  },
+  {
     label: 'Usuários',
     route: '/usuarios',
     roles: ['ADMINISTRADOR'],
@@ -36,6 +42,12 @@ const NAV_ITEMS: readonly NavItem[] = [
     label: 'Laboratórios',
     route: '/laboratorios',
     roles: ['ADMINISTRADOR', 'DOCENTE', 'TECNICO', 'ALUNO'],
+    exact: false,
+  },
+  {
+    label: 'Solicitações de Acesso',
+    route: '/solicitacoes-acesso',
+    roles: ['ADMINISTRADOR', 'DOCENTE'],
     exact: false,
   },
   {
@@ -66,6 +78,12 @@ const NAV_ITEMS: readonly NavItem[] = [
     label: 'Auditoria',
     route: '/auditoria',
     roles: ['ADMINISTRADOR'],
+    exact: true,
+  },
+  {
+    label: 'Portal Público',
+    route: '/portal-publico',
+    roles: ['ADMINISTRADOR', 'DOCENTE', 'TECNICO', 'ALUNO'],
     exact: true,
   },
 ];
@@ -99,7 +117,9 @@ const NAV_ITEMS: readonly NavItem[] = [
           [class.-translate-x-full]="!mobileMenuOpen()"
           aria-label="Menu principal"
         >
-          <div class="flex h-16 items-center justify-between border-b border-slate-200 bg-ifce-700 px-5 text-white">
+          <div
+            class="flex h-16 items-center justify-between border-b border-slate-200 bg-ifce-700 px-5 text-white"
+          >
             <a routerLink="/inicio" class="flex items-center gap-2.5" (click)="closeMobileMenu()">
               <span
                 class="flex h-8 w-8 items-center justify-center rounded-lg bg-white/15 text-sm font-bold tracking-tight"
@@ -196,9 +216,7 @@ const NAV_ITEMS: readonly NavItem[] = [
                 <p class="text-sm font-semibold text-slate-900">
                   Sistema de Gestão de Laboratórios do IFCE
                 </p>
-                <p class="hidden text-xs text-slate-500 sm:block">
-                  Gestão de Laboratórios e Chamados • Fase 3 MVP
-                </p>
+                <p class="hidden text-xs text-slate-500 sm:block">Gestão e Indicadores • Fase 4</p>
               </div>
             </div>
 

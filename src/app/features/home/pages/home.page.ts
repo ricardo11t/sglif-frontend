@@ -37,6 +37,22 @@ import { HasRoleDirective } from '../../../shared/directives/has-role.directive'
           @case ('ADMINISTRADOR') {
             <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               <a
+                routerLink="/dashboard"
+                class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-ifce-600 hover:shadow-md"
+              >
+                <p class="text-xs font-semibold uppercase tracking-wide text-ifce-700">
+                  Indicadores
+                </p>
+                <h2 class="mt-2 text-lg font-semibold text-slate-900 group-hover:text-ifce-800">
+                  Dashboard
+                </h2>
+                <p class="mt-1 text-sm text-slate-600">
+                  Acompanhe quantitativos de chamados, tempos médios de atendimento e eficiência de
+                  reparo.
+                </p>
+              </a>
+
+              <a
                 routerLink="/usuarios"
                 class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-ifce-600 hover:shadow-md"
               >
@@ -66,7 +82,9 @@ import { HasRoleDirective } from '../../../shared/directives/has-role.directive'
                 routerLink="/laboratorios"
                 class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-ifce-600 hover:shadow-md"
               >
-                <p class="text-xs font-semibold uppercase tracking-wide text-ifce-700">UC02 / UC03</p>
+                <p class="text-xs font-semibold uppercase tracking-wide text-ifce-700">
+                  UC02 / UC03
+                </p>
                 <h2 class="mt-2 text-lg font-semibold text-slate-900 group-hover:text-ifce-800">
                   Laboratórios e Vínculos
                 </h2>
@@ -76,10 +94,28 @@ import { HasRoleDirective } from '../../../shared/directives/has-role.directive'
               </a>
 
               <a
+                routerLink="/solicitacoes-acesso"
+                class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-ifce-600 hover:shadow-md"
+              >
+                <p class="text-xs font-semibold uppercase tracking-wide text-ifce-700">
+                  Acesso Temporário
+                </p>
+                <h2 class="mt-2 text-lg font-semibold text-slate-900 group-hover:text-ifce-800">
+                  Solicitações de Acesso
+                </h2>
+                <p class="mt-1 text-sm text-slate-600">
+                  Analise solicitações docentes e aprove ou indefira vínculos temporários por
+                  período.
+                </p>
+              </a>
+
+              <a
                 routerLink="/inventario"
                 class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-ifce-600 hover:shadow-md"
               >
-                <p class="text-xs font-semibold uppercase tracking-wide text-ifce-700">UC06 / RF-08</p>
+                <p class="text-xs font-semibold uppercase tracking-wide text-ifce-700">
+                  UC06 / RF-08
+                </p>
                 <h2 class="mt-2 text-lg font-semibold text-slate-900 group-hover:text-ifce-800">
                   Inventário e Movimentação
                 </h2>
@@ -92,7 +128,9 @@ import { HasRoleDirective } from '../../../shared/directives/has-role.directive'
                 routerLink="/checklist"
                 class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-ifce-600 hover:shadow-md"
               >
-                <p class="text-xs font-semibold uppercase tracking-wide text-ifce-700">UC05 / RNF-03</p>
+                <p class="text-xs font-semibold uppercase tracking-wide text-ifce-700">
+                  UC05 / RNF-03
+                </p>
                 <h2 class="mt-2 text-lg font-semibold text-slate-900 group-hover:text-ifce-800">
                   Checklist de Ativos
                 </h2>
@@ -143,6 +181,21 @@ import { HasRoleDirective } from '../../../shared/directives/has-role.directive'
                   Consulte eventos append-only com IP de origem e timestamp em milissegundos.
                 </p>
               </a>
+
+              <a
+                routerLink="/portal-publico"
+                class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-ifce-600 hover:shadow-md"
+              >
+                <p class="text-xs font-semibold uppercase tracking-wide text-ifce-700">
+                  Consulta Pública
+                </p>
+                <h2 class="mt-2 text-lg font-semibold text-slate-900 group-hover:text-ifce-800">
+                  Portal Público
+                </h2>
+                <p class="mt-1 text-sm text-slate-600">
+                  Visualize a disponibilidade operacional e o status dos equipamentos por bloco.
+                </p>
+              </a>
             </section>
           }
 
@@ -152,12 +205,15 @@ import { HasRoleDirective } from '../../../shared/directives/has-role.directive'
                 routerLink="/laboratorios"
                 class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-ifce-600 hover:shadow-md"
               >
-                <p class="text-xs font-semibold uppercase tracking-wide text-ifce-700">Espaços IFCE</p>
+                <p class="text-xs font-semibold uppercase tracking-wide text-ifce-700">
+                  Espaços IFCE
+                </p>
                 <h2 class="mt-2 text-lg font-semibold text-slate-900 group-hover:text-ifce-800">
                   Laboratórios e Vínculos
                 </h2>
                 <p class="mt-1 text-sm text-slate-600">
-                  Consulte os laboratórios em que você atua como responsável direto ou por disciplina.
+                  Consulte os laboratórios em que você atua como responsável direto ou por
+                  disciplina.
                 </p>
               </a>
 
@@ -165,7 +221,9 @@ import { HasRoleDirective } from '../../../shared/directives/has-role.directive'
                 routerLink="/inventario"
                 class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-ifce-600 hover:shadow-md"
               >
-                <p class="text-xs font-semibold uppercase tracking-wide text-ifce-700">UC06 / RF-09</p>
+                <p class="text-xs font-semibold uppercase tracking-wide text-ifce-700">
+                  UC06 / RF-09
+                </p>
                 <h2 class="mt-2 text-lg font-semibold text-slate-900 group-hover:text-ifce-800">
                   Inventário e Movimentações
                 </h2>
@@ -178,7 +236,9 @@ import { HasRoleDirective } from '../../../shared/directives/has-role.directive'
                 routerLink="/checklist"
                 class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-ifce-600 hover:shadow-md"
               >
-                <p class="text-xs font-semibold uppercase tracking-wide text-ifce-700">UC05 / RNF-03</p>
+                <p class="text-xs font-semibold uppercase tracking-wide text-ifce-700">
+                  UC05 / RNF-03
+                </p>
                 <h2 class="mt-2 text-lg font-semibold text-slate-900 group-hover:text-ifce-800">
                   Checklist de Vistoria
                 </h2>
@@ -191,7 +251,9 @@ import { HasRoleDirective } from '../../../shared/directives/has-role.directive'
                 routerLink="/chamados"
                 class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-ifce-600 hover:shadow-md"
               >
-                <p class="text-xs font-semibold uppercase tracking-wide text-ifce-700">UC11 / RF-24</p>
+                <p class="text-xs font-semibold uppercase tracking-wide text-ifce-700">
+                  UC11 / RF-24
+                </p>
                 <h2 class="mt-2 text-lg font-semibold text-slate-900 group-hover:text-ifce-800">
                   Chamados Técnicos
                 </h2>
@@ -201,10 +263,43 @@ import { HasRoleDirective } from '../../../shared/directives/has-role.directive'
               </a>
 
               <a
+                routerLink="/solicitacoes-acesso"
+                class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-ifce-600 hover:shadow-md"
+              >
+                <p class="text-xs font-semibold uppercase tracking-wide text-ifce-700">
+                  Acesso Temporário
+                </p>
+                <h2 class="mt-2 text-lg font-semibold text-slate-900 group-hover:text-ifce-800">
+                  Solicitações de Acesso
+                </h2>
+                <p class="mt-1 text-sm text-slate-600">
+                  Solicite acesso temporário a laboratórios e acompanhe o parecer da administração.
+                </p>
+              </a>
+
+              <a
+                routerLink="/portal-publico"
+                class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-ifce-600 hover:shadow-md"
+              >
+                <p class="text-xs font-semibold uppercase tracking-wide text-ifce-700">
+                  Consulta Pública
+                </p>
+                <h2 class="mt-2 text-lg font-semibold text-slate-900 group-hover:text-ifce-800">
+                  Portal Público
+                </h2>
+                <p class="mt-1 text-sm text-slate-600">
+                  Consulte a disponibilidade operacional e os equipamentos dos laboratórios por
+                  bloco.
+                </p>
+              </a>
+
+              <a
                 routerLink="/alterar-senha"
                 class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-ifce-600 hover:shadow-md"
               >
-                <p class="text-xs font-semibold uppercase tracking-wide text-slate-700">Segurança</p>
+                <p class="text-xs font-semibold uppercase tracking-wide text-slate-700">
+                  Segurança
+                </p>
                 <h2 class="mt-2 text-lg font-semibold text-slate-900 group-hover:text-ifce-800">
                   Alterar Minha Senha
                 </h2>
@@ -221,7 +316,9 @@ import { HasRoleDirective } from '../../../shared/directives/has-role.directive'
                 routerLink="/laboratorios"
                 class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-ifce-600 hover:shadow-md"
               >
-                <p class="text-xs font-semibold uppercase tracking-wide text-ifce-700">Infraestrutura</p>
+                <p class="text-xs font-semibold uppercase tracking-wide text-ifce-700">
+                  Infraestrutura
+                </p>
                 <h2 class="mt-2 text-lg font-semibold text-slate-900 group-hover:text-ifce-800">
                   Consultar Laboratórios
                 </h2>
@@ -234,7 +331,9 @@ import { HasRoleDirective } from '../../../shared/directives/has-role.directive'
                 routerLink="/inventario"
                 class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-ifce-600 hover:shadow-md"
               >
-                <p class="text-xs font-semibold uppercase tracking-wide text-ifce-700">UC06 / RF-08</p>
+                <p class="text-xs font-semibold uppercase tracking-wide text-ifce-700">
+                  UC06 / RF-08
+                </p>
                 <h2 class="mt-2 text-lg font-semibold text-slate-900 group-hover:text-ifce-800">
                   Inventário e Transferências
                 </h2>
@@ -247,7 +346,9 @@ import { HasRoleDirective } from '../../../shared/directives/has-role.directive'
                 routerLink="/checklist"
                 class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-ifce-600 hover:shadow-md"
               >
-                <p class="text-xs font-semibold uppercase tracking-wide text-ifce-700">UC05 / RNF-03</p>
+                <p class="text-xs font-semibold uppercase tracking-wide text-ifce-700">
+                  UC05 / RNF-03
+                </p>
                 <h2 class="mt-2 text-lg font-semibold text-slate-900 group-hover:text-ifce-800">
                   Checklist Mobile-First
                 </h2>
@@ -260,7 +361,9 @@ import { HasRoleDirective } from '../../../shared/directives/has-role.directive'
                 routerLink="/chamados"
                 class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-ifce-600 hover:shadow-md"
               >
-                <p class="text-xs font-semibold uppercase tracking-wide text-ifce-700">UC07 / UC11</p>
+                <p class="text-xs font-semibold uppercase tracking-wide text-ifce-700">
+                  UC07 / UC11
+                </p>
                 <h2 class="mt-2 text-lg font-semibold text-slate-900 group-hover:text-ifce-800">
                   Central de Chamados
                 </h2>
@@ -285,10 +388,27 @@ import { HasRoleDirective } from '../../../shared/directives/has-role.directive'
               </a>
 
               <a
+                routerLink="/portal-publico"
+                class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-ifce-600 hover:shadow-md"
+              >
+                <p class="text-xs font-semibold uppercase tracking-wide text-ifce-700">
+                  Consulta Pública
+                </p>
+                <h2 class="mt-2 text-lg font-semibold text-slate-900 group-hover:text-ifce-800">
+                  Portal Público
+                </h2>
+                <p class="mt-1 text-sm text-slate-600">
+                  Consulte a disponibilidade operacional e a situação dos laboratórios do campus.
+                </p>
+              </a>
+
+              <a
                 routerLink="/alterar-senha"
                 class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-ifce-600 hover:shadow-md"
               >
-                <p class="text-xs font-semibold uppercase tracking-wide text-slate-700">Segurança</p>
+                <p class="text-xs font-semibold uppercase tracking-wide text-slate-700">
+                  Segurança
+                </p>
                 <h2 class="mt-2 text-lg font-semibold text-slate-900 group-hover:text-ifce-800">
                   Alterar Minha Senha
                 </h2>
@@ -318,12 +438,29 @@ import { HasRoleDirective } from '../../../shared/directives/has-role.directive'
                 routerLink="/chamados"
                 class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-ifce-600 hover:shadow-md"
               >
-                <p class="text-xs font-semibold uppercase tracking-wide text-ifce-700">UC11 / RF-24</p>
+                <p class="text-xs font-semibold uppercase tracking-wide text-ifce-700">
+                  UC11 / RF-24
+                </p>
                 <h2 class="mt-2 text-lg font-semibold text-slate-900 group-hover:text-ifce-800">
                   Meus Chamados
                 </h2>
                 <p class="mt-1 text-sm text-slate-600">
                   Reporte defeitos informando o docente presente e acompanhe o atendimento.
+                </p>
+              </a>
+
+              <a
+                routerLink="/portal-publico"
+                class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-ifce-600 hover:shadow-md"
+              >
+                <p class="text-xs font-semibold uppercase tracking-wide text-ifce-700">
+                  Consulta Pública
+                </p>
+                <h2 class="mt-2 text-lg font-semibold text-slate-900 group-hover:text-ifce-800">
+                  Portal Público
+                </h2>
+                <p class="mt-1 text-sm text-slate-600">
+                  Confira a disponibilidade dos laboratórios, blocos e equipamentos operacionais.
                 </p>
               </a>
 
@@ -349,8 +486,8 @@ import { HasRoleDirective } from '../../../shared/directives/has-role.directive'
         >
           <p class="font-semibold">Governança Administrativa Ativa (RNF-02 / RNF-04)</p>
           <p class="mt-1 text-ifce-900/90">
-            Inativações de contas e vínculos encerram sessões imediatamente via controle de versão de
-            token e preservam histórico completo na trilha de auditoria.
+            Inativações de contas e vínculos encerram sessões imediatamente via controle de versão
+            de token e preservam histórico completo na trilha de auditoria.
           </p>
         </section>
       }

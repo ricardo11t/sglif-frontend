@@ -94,9 +94,7 @@ describe('LoginPage', () => {
     await harness.fixture.whenStable();
     const alert = host.querySelector('[role="alert"]');
     expect(alert?.textContent).toContain('Conta Inativa');
-    expect(alert?.textContent).toContain(
-      'Sua conta encontra-se inativa. Procure a administração.',
-    );
+    expect(alert?.textContent).toContain('Sua conta encontra-se inativa. Procure a administração.');
     expect(router.url).toBe('/login');
   });
 
@@ -120,5 +118,15 @@ describe('LoginPage', () => {
 
     await harness.fixture.whenStable();
     expect(router.url).toBe('/inicio');
+  });
+
+  it('deve exibir link para o Portal Público apontando para /portal-publico', () => {
+    const host = harness.routeNativeElement as HTMLElement;
+    const portalLink = host.querySelector('a[href="/portal-publico"]');
+
+    expect(portalLink).not.toBeNull();
+    expect(portalLink?.textContent).toContain(
+      'Consultar Disponibilidade dos Laboratórios (Portal Público)',
+    );
   });
 });

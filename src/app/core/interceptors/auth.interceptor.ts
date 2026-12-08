@@ -12,6 +12,7 @@ import { AuthService } from '../auth/auth.service';
 export const IS_RETRY_REQUEST = new HttpContextToken<boolean>(() => false);
 
 const PUBLIC_AUTH_ENDPOINTS = ['/api/v1/auth/login', '/api/v1/auth/refresh'];
+const PUBLIC_API_PREFIX = '/api/v1/public/';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   if (!req.url.startsWith('/api/v1/')) {
@@ -20,13 +21,10 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
   const authService = inject(AuthService);
   const router = inject(Router);
-  const isPublicAuthEndpoint = PUBLIC_AUTH_ENDPOINTS.some((endpoint) =>
-    req.url.includes(endpoint),
-  );
+  const isPublicAuthEndpoint = PUBLIC_AUTH_ENDPOINTS.some((endpoint) => req.url.includes(endpoint));
+  const isPublicEndpoint = isPublicAuthEndpoint || req.url.startsWith(PUBLIC_API_PREFIX);
 
-  const authReq = isPublicAuthEndpoint
-    ? req
-    : attachBearerToken(req, authService.getAccessToken());
+  const authReq = isPublicEndpoint ? req : attachBearerToken(req, authService.getAccessToken());
 
   return next(authReq).pipe(
     catchError((error: unknown) => {
@@ -36,7 +34,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
       if (
         error instanceof HttpErrorResponse &&
         error.status === 401 &&
-        !isPublicAuthEndpoint &&
+        !isPublicEndpoint &&
         !isLogoutEndpoint &&
         !alreadyRetried
       ) {
