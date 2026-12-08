@@ -51,6 +51,18 @@ const NAV_ITEMS: readonly NavItem[] = [
     exact: false,
   },
   {
+    label: 'Chamados',
+    route: '/chamados',
+    roles: ['ADMINISTRADOR', 'DOCENTE', 'TECNICO', 'ALUNO'],
+    exact: false,
+  },
+  {
+    label: 'Ordens de Serviço',
+    route: '/ordens-servico',
+    roles: ['ADMINISTRADOR', 'TECNICO'],
+    exact: false,
+  },
+  {
     label: 'Auditoria',
     route: '/auditoria',
     roles: ['ADMINISTRADOR'],
@@ -185,7 +197,7 @@ const NAV_ITEMS: readonly NavItem[] = [
                   Sistema de Gestão de Laboratórios do IFCE
                 </p>
                 <p class="hidden text-xs text-slate-500 sm:block">
-                  Gestão de Laboratórios e Ativos • Fase 2 MVP
+                  Gestão de Laboratórios e Chamados • Fase 3 MVP
                 </p>
               </div>
             </div>

@@ -114,6 +114,58 @@ const BADGE_MAP: Record<string, BadgeStyle> = {
     label: 'Manutenção',
     classes: 'bg-orange-50 text-orange-800 ring-orange-600/20',
   },
+  SOLICITACAO_ACESSO: {
+    label: 'Acesso Extra',
+    classes: 'bg-indigo-50 text-indigo-800 ring-indigo-600/20',
+  },
+  BAIXA: {
+    label: 'Baixa',
+    classes: 'bg-slate-100 text-slate-700 ring-slate-500/20',
+  },
+  MEDIA: {
+    label: 'Média',
+    classes: 'bg-sky-50 text-sky-800 ring-sky-600/20',
+  },
+  ALTA: {
+    label: 'Alta',
+    classes: 'bg-amber-50 text-amber-800 ring-amber-600/20',
+  },
+  CRITICA: {
+    label: 'Crítica',
+    classes: 'bg-rose-50 text-rose-800 ring-rose-600/20',
+  },
+  EM_REPARO: {
+    label: 'Em Reparo',
+    classes: 'bg-indigo-50 text-indigo-800 ring-indigo-600/20',
+  },
+  AGUARDANDO_PECA: {
+    label: 'Aguardando Peça',
+    classes: 'bg-amber-50 text-amber-800 ring-amber-600/20',
+  },
+  FINALIZADO: {
+    label: 'Finalizado',
+    classes: 'bg-emerald-50 text-emerald-800 ring-emerald-600/20',
+  },
+  HARDWARE: {
+    label: 'Hardware',
+    classes: 'bg-slate-100 text-slate-800 ring-slate-500/20',
+  },
+  SOFTWARE: {
+    label: 'Software',
+    classes: 'bg-sky-50 text-sky-800 ring-sky-600/20',
+  },
+  REDE_INTERNET: {
+    label: 'Rede / Internet',
+    classes: 'bg-indigo-50 text-indigo-800 ring-indigo-600/20',
+  },
+  ELETRICA_INFRA: {
+    label: 'Elétrica / Infra',
+    classes: 'bg-orange-50 text-orange-800 ring-orange-600/20',
+  },
+  OUTROS: {
+    label: 'Outros',
+    classes: 'bg-slate-100 text-slate-700 ring-slate-500/20',
+  },
 };
 
 @Component({

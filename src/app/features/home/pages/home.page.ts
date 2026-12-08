@@ -102,6 +102,36 @@ import { HasRoleDirective } from '../../../shared/directives/has-role.directive'
               </a>
 
               <a
+                routerLink="/chamados"
+                class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-ifce-600 hover:shadow-md"
+              >
+                <p class="text-xs font-semibold uppercase tracking-wide text-ifce-700">
+                  UC11 / UC07 / RF-24
+                </p>
+                <h2 class="mt-2 text-lg font-semibold text-slate-900 group-hover:text-ifce-800">
+                  Chamados e Triagem
+                </h2>
+                <p class="mt-1 text-sm text-slate-600">
+                  Acompanhe ocorrências, defina prioridades e atribua técnicos responsáveis.
+                </p>
+              </a>
+
+              <a
+                routerLink="/ordens-servico"
+                class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-ifce-600 hover:shadow-md"
+              >
+                <p class="text-xs font-semibold uppercase tracking-wide text-ifce-700">
+                  UC08 / RF-14..17
+                </p>
+                <h2 class="mt-2 text-lg font-semibold text-slate-900 group-hover:text-ifce-800">
+                  Ordens de Serviço e Peças
+                </h2>
+                <p class="mt-1 text-sm text-slate-600">
+                  Controle diagnósticos, pausas de MTTR e baixas no catálogo de peças.
+                </p>
+              </a>
+
+              <a
                 routerLink="/auditoria"
                 class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-ifce-600 hover:shadow-md"
               >
@@ -117,7 +147,7 @@ import { HasRoleDirective } from '../../../shared/directives/has-role.directive'
           }
 
           @case ('DOCENTE') {
-            <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               <a
                 routerLink="/laboratorios"
                 class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-ifce-600 hover:shadow-md"
@@ -158,6 +188,19 @@ import { HasRoleDirective } from '../../../shared/directives/has-role.directive'
               </a>
 
               <a
+                routerLink="/chamados"
+                class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-ifce-600 hover:shadow-md"
+              >
+                <p class="text-xs font-semibold uppercase tracking-wide text-ifce-700">UC11 / RF-24</p>
+                <h2 class="mt-2 text-lg font-semibold text-slate-900 group-hover:text-ifce-800">
+                  Chamados Técnicos
+                </h2>
+                <p class="mt-1 text-sm text-slate-600">
+                  Abra ocorrências técnicas e acompanhe chamados em que você é docente presente.
+                </p>
+              </a>
+
+              <a
                 routerLink="/alterar-senha"
                 class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-ifce-600 hover:shadow-md"
               >
@@ -173,7 +216,7 @@ import { HasRoleDirective } from '../../../shared/directives/has-role.directive'
           }
 
           @case ('TECNICO') {
-            <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               <a
                 routerLink="/laboratorios"
                 class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-ifce-600 hover:shadow-md"
@@ -214,6 +257,34 @@ import { HasRoleDirective } from '../../../shared/directives/has-role.directive'
               </a>
 
               <a
+                routerLink="/chamados"
+                class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-ifce-600 hover:shadow-md"
+              >
+                <p class="text-xs font-semibold uppercase tracking-wide text-ifce-700">UC07 / UC11</p>
+                <h2 class="mt-2 text-lg font-semibold text-slate-900 group-hover:text-ifce-800">
+                  Central de Chamados
+                </h2>
+                <p class="mt-1 text-sm text-slate-600">
+                  Faça triagem, defina prioridade (RF-18) e interaja com os solicitantes.
+                </p>
+              </a>
+
+              <a
+                routerLink="/ordens-servico"
+                class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-ifce-600 hover:shadow-md"
+              >
+                <p class="text-xs font-semibold uppercase tracking-wide text-ifce-700">
+                  UC08 / RF-14..17
+                </p>
+                <h2 class="mt-2 text-lg font-semibold text-slate-900 group-hover:text-ifce-800">
+                  Ordens de Serviço e Peças
+                </h2>
+                <p class="mt-1 text-sm text-slate-600">
+                  Execute reparos, pause por falta de peça (MTTR) e registre baixas de estoque.
+                </p>
+              </a>
+
+              <a
                 routerLink="/alterar-senha"
                 class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-ifce-600 hover:shadow-md"
               >
@@ -229,7 +300,7 @@ import { HasRoleDirective } from '../../../shared/directives/has-role.directive'
           }
 
           @case ('ALUNO') {
-            <section class="grid gap-4 sm:grid-cols-2">
+            <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               <a
                 routerLink="/laboratorios"
                 class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-ifce-600 hover:shadow-md"
@@ -240,6 +311,19 @@ import { HasRoleDirective } from '../../../shared/directives/has-role.directive'
                 </h2>
                 <p class="mt-1 text-sm text-slate-600">
                   Consulte a disponibilidade, localização e status dos laboratórios cadastrados.
+                </p>
+              </a>
+
+              <a
+                routerLink="/chamados"
+                class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-ifce-600 hover:shadow-md"
+              >
+                <p class="text-xs font-semibold uppercase tracking-wide text-ifce-700">UC11 / RF-24</p>
+                <h2 class="mt-2 text-lg font-semibold text-slate-900 group-hover:text-ifce-800">
+                  Meus Chamados
+                </h2>
+                <p class="mt-1 text-sm text-slate-600">
+                  Reporte defeitos informando o docente presente e acompanhe o atendimento.
                 </p>
               </a>
 

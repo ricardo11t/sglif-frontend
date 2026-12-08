@@ -52,6 +52,22 @@ export const routes: Routes = [
           import('./features/checklist/checklist.routes').then((m) => m.CHECKLIST_ROUTES),
       },
       {
+        path: 'chamados',
+        canActivate: [roleGuard],
+        data: { roles: ['ADMINISTRADOR', 'TECNICO', 'DOCENTE', 'ALUNO'] },
+        loadChildren: () =>
+          import('./features/chamados/chamados.routes').then((m) => m.CHAMADOS_ROUTES),
+      },
+      {
+        path: 'ordens-servico',
+        canActivate: [roleGuard],
+        data: { roles: ['ADMINISTRADOR', 'TECNICO'] },
+        loadChildren: () =>
+          import('./features/ordens-servico/ordens-servico.routes').then(
+            (m) => m.ORDENS_SERVICO_ROUTES,
+          ),
+      },
+      {
         path: 'auditoria',
         canActivate: [roleGuard],
         data: { roles: ['ADMINISTRADOR'] },
