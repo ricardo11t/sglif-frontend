@@ -1,0 +1,58 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ifce-50: #ecfdf3;
+  --color-ifce-100: #d1fae3;
+  --color-ifce-200: #a6f4ca;
+  --color-ifce-300: #6ce9ad;
+  --color-ifce-400: #32d58b;
+  --color-ifce-500: #0eb86f;
+  --color-ifce-600: #048c50;
+  --color-ifce-700: #006837;
+  --color-ifce-800: #045530;
+  --color-ifce-900: #054629;
+  --color-ifce-950: #012717;
+
+  --color-primary: #006837;
+  --color-primary-hover: #045530;
+  --color-primary-soft: #ecfdf3;
+
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    sans-serif;
+
+  --animate-fade-in: fade-in 0.16s ease-out;
+  --animate-slide-up: slide-up 0.2s ease-out;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-slate-50);
+    color: var(--color-slate-900);
+  }
+
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-ifce-700);
+    outline-offset: 2px;
+  }
+}
