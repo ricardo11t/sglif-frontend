@@ -24,6 +24,7 @@ import {
   Tooltip,
 } from 'chart.js';
 import type { ChartConfiguration } from 'chart.js';
+import { ThemeService } from '../../../core/theme/theme.service';
 import { DashboardChartConfig } from '../dashboard.models';
 
 Chart.register(
@@ -69,15 +70,19 @@ export class DashboardChartComponent {
 
   private readonly canvasRef = viewChild<ElementRef<HTMLCanvasElement>>('chartCanvas');
   private readonly destroyRef = inject(DestroyRef);
+  private readonly themeService = inject(ThemeService);
   private chartInstance: Chart | null = null;
 
   constructor() {
     effect(() => {
       const canvasElement = this.canvasRef()?.nativeElement;
       const chartConfig = this.config();
+      const isDark = this.themeService.isDark();
       if (!canvasElement) {
         return;
       }
+      Chart.defaults.color = isDark ? '#a3a3a3' : '#525252';
+      Chart.defaults.borderColor = isDark ? '#292929' : '#e5e5e5';
       this.renderChart(canvasElement, chartConfig);
     });
 

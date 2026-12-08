@@ -9,6 +9,12 @@ export const AUTH_PUBLIC_ROUTES: Routes = [
     loadComponent: () => import('./pages/login.page').then((m) => m.LoginPage),
   },
   {
+    path: 'primeiro-acesso',
+    canActivate: [guestGuard],
+    loadComponent: () =>
+      import('./pages/primeiro-acesso.page').then((m) => m.PrimeiroAcessoPage),
+  },
+  {
     path: 'acesso-negado',
     loadComponent: () => import('./pages/acesso-negado.page').then((m) => m.AcessoNegadoPage),
   },

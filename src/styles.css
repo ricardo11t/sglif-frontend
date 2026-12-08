@@ -1,24 +1,25 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-  --color-ifce-50: #ecfdf3;
-  --color-ifce-100: #d1fae3;
-  --color-ifce-200: #a6f4ca;
-  --color-ifce-300: #6ce9ad;
-  --color-ifce-400: #32d58b;
-  --color-ifce-500: #0eb86f;
-  --color-ifce-600: #048c50;
-  --color-ifce-700: #006837;
-  --color-ifce-800: #045530;
-  --color-ifce-900: #054629;
-  --color-ifce-950: #012717;
+  --color-ifce-50: #ecfdf5;
+  --color-ifce-100: #dee8e3;
+  --color-ifce-200: #a7f3d0;
+  --color-ifce-300: #6ee7b7;
+  --color-ifce-400: #4ade80;
+  --color-ifce-500: #22c55e;
+  --color-ifce-600: #007a48;
+  --color-ifce-700: #006139;
+  --color-ifce-800: #004e2e;
+  --color-ifce-900: #003d24;
+  --color-ifce-950: #002415;
 
-  --color-primary: #006837;
-  --color-primary-hover: #045530;
-  --color-primary-soft: #ecfdf3;
+  --color-primary: #006139;
+  --color-primary-hover: #007a48;
+  --color-primary-soft: #ecfdf5;
 
-  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-    sans-serif;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', sans-serif;
 
   --animate-fade-in: fade-in 0.16s ease-out;
   --animate-slide-up: slide-up 0.2s ease-out;
@@ -44,15 +45,119 @@
   }
 }
 
+:root {
+  color-scheme: light;
+  --bg: #f8f9fa;
+  --fg: #171717;
+  --card: #ffffff;
+  --card-fg: #171717;
+  --primary: #006139;
+  --primary-fg: #dee8e3;
+  --secondary: #f3f4f6;
+  --secondary-fg: #171717;
+  --accent: #e5e7eb;
+  --accent-fg: #171717;
+  --muted: #f4f4f5;
+  --muted-fg: #525252;
+  --border: #e5e5e5;
+  --input: #f4f4f5;
+  --ring: #006139;
+  --chart-1: #006139;
+  --chart-2: #3b82f6;
+  --chart-3: #8b5cf6;
+  --chart-4: #d97706;
+  --chart-5: #0d9488;
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg: #121212;
+  --fg: #e1e7ef;
+  --card: #171717;
+  --card-fg: #e1e7ef;
+  --primary: #006139;
+  --primary-fg: #dee8e3;
+  --secondary: #242424;
+  --secondary-fg: #fafafa;
+  --accent: #303030;
+  --accent-fg: #fafafa;
+  --muted: #1f1f1f;
+  --muted-fg: #a3a3a3;
+  --border: #292929;
+  --input: #242424;
+  --ring: #4ade80;
+  --chart-1: #4ade80;
+  --chart-2: #60a5fa;
+  --chart-3: #a78bfa;
+  --chart-4: #fbbf24;
+  --chart-5: #2dd4bf;
+}
+
 @layer base {
   body {
     font-family: var(--font-sans);
-    background-color: var(--color-slate-50);
-    color: var(--color-slate-900);
+    background-color: var(--bg);
+    color: var(--fg);
+    letter-spacing: 0em;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   :where(a, button, input, select, textarea, [tabindex]):focus-visible {
-    outline: 2px solid var(--color-ifce-700);
+    outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
+}
+
+/* Global Supabase Dark adaptation for existing feature surfaces & controls */
+html.dark .bg-white {
+  background-color: var(--card) !important;
+}
+html.dark .bg-slate-50,
+html.dark .bg-slate-50\/60,
+html.dark .bg-slate-50\/70,
+html.dark .bg-slate-50\/80 {
+  background-color: var(--muted) !important;
+}
+html.dark .bg-slate-100 {
+  background-color: var(--secondary) !important;
+}
+html.dark .hover\:bg-slate-50:hover,
+html.dark .hover\:bg-slate-100:hover {
+  background-color: var(--accent) !important;
+}
+html.dark .border-slate-200,
+html.dark .border-slate-300,
+html.dark .divide-slate-200 > :not(:last-child),
+html.dark .divide-slate-100 > :not(:last-child) {
+  border-color: var(--border) !important;
+}
+html.dark .text-slate-900,
+html.dark .text-slate-800 {
+  color: var(--card-fg) !important;
+}
+html.dark .text-slate-700 {
+  color: #d4d4d8 !important;
+}
+html.dark .text-slate-600,
+html.dark .text-slate-500 {
+  color: var(--muted-fg) !important;
+}
+html.dark .bg-ifce-50 {
+  background-color: color-mix(in srgb, #006139 24%, #171717) !important;
+}
+html.dark .text-ifce-800,
+html.dark .text-ifce-700 {
+  color: #4ade80 !important;
+}
+html.dark .ring-ifce-200,
+html.dark .border-ifce-200 {
+  --tw-ring-color: color-mix(in srgb, #4ade80 35%, transparent) !important;
+  border-color: color-mix(in srgb, #4ade80 35%, transparent) !important;
+}
+html.dark input:not([type='checkbox']):not([type='radio']),
+html.dark select,
+html.dark textarea {
+  background-color: var(--input);
+  color: var(--card-fg);
+  border-color: var(--border);
 }

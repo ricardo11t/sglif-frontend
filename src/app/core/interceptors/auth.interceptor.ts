@@ -11,7 +11,12 @@ import { AuthService } from '../auth/auth.service';
 
 export const IS_RETRY_REQUEST = new HttpContextToken<boolean>(() => false);
 
-const PUBLIC_AUTH_ENDPOINTS = ['/api/v1/auth/login', '/api/v1/auth/refresh'];
+const PUBLIC_AUTH_ENDPOINTS = [
+  '/api/v1/auth/login',
+  '/api/v1/auth/refresh',
+  '/api/v1/auth/primeiro-acesso/',
+  '/api/v1/homolog/',
+];
 const PUBLIC_API_PREFIX = '/api/v1/public/';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {

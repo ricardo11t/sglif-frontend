@@ -6,6 +6,11 @@ import { AUTH_PRIVATE_ROUTES, AUTH_PUBLIC_ROUTES } from './features/auth/auth.ro
 export const routes: Routes = [
   ...AUTH_PUBLIC_ROUTES,
   {
+    path: 'homologacao',
+    loadChildren: () =>
+      import('./features/homologacao/homologacao.routes').then((m) => m.HOMOLOGACAO_ROUTES),
+  },
+  {
     path: 'portal-publico',
     loadChildren: () =>
       import('./features/portal-publico/portal-publico.routes').then(
